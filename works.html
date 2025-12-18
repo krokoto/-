@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>项目/产品 | Personal Site</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 顶部导航（与首页一致） -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="index.html" class="site-header__logo" aria-label="返回首页">
+          <img src="IMG_0128 1.png" alt="个人 Logo" />
+        </a>
+        <nav class="site-header__nav" aria-label="主导航">
+          <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="notes.html">随记</a></li>
+            <li><a href="works.html" aria-current="page">项目/产品</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section section--padded">
+        <div class="section__inner">
+          <!-- 项目封面容器：横向滚动，一行4个 -->
+          <div class="project-covers-scroll-container">
+            <div class="project-covers-scroll">
+              <!-- 小游戏项目 -->
+              <div class="project-cover-wrapper">
+                <div class="project-cover" id="project-game-preview" data-project="game">
+                  <img src="玩点小游戏吧.png" alt="小游戏" class="project-cover__image" />
+                </div>
+              </div>
+              <!-- AI+答案之书项目 -->
+              <div class="project-cover-wrapper">
+                <div class="project-cover" id="project-answerbook-preview" data-project="answerbook">
+                  <img src="AI答案之书.png" alt="AI+答案之书" class="project-cover__image" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__copy">© 2025 MaoXia</p>
+      </div>
+    </footer>
+
+    <!-- 项目提示弹窗 -->
+    <div class="project-tip-overlay" id="project-tip-overlay" aria-hidden="true">
+      <div class="project-tip-overlay__backdrop"></div>
+      <div class="project-tip-overlay__content">
+        <button type="button" class="project-tip-overlay__close" aria-label="关闭">×</button>
+        <p class="project-tip-overlay__text" id="project-tip-text">项目正在制作路上</p>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
+
+

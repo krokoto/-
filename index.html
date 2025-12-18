@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | Personal Site</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!--
+      顶部导航：全站共享
+      - 左侧：LOGO 图片（IMG_0128 1.png）
+      - 右侧：About Me / 随记 / 作品
+    -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="index.html" class="site-header__logo" aria-label="返回首页">
+          <img src="IMG_0128 1.png" alt="个人 Logo" />
+        </a>
+        <nav class="site-header__nav" aria-label="主导航">
+          <ul class="nav-links">
+            <li><a href="index.html" aria-current="page">首页</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="notes.html">随记</a></li>
+            <li><a href="works.html">项目/产品</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!--
+        首页封面区域（Hero）
+        说明：
+        - 这里只用 page0.png 作为整张背景图，不再叠加任何底色或文字
+        - 背景图本身已经包含你想展示的信息
+      -->
+      <section class="hero hero--home" aria-label="首页封面背景">
+        <!--
+          Scroll 按钮：叠加在首页底图右下角，点击后滚动到 About Me 模块
+          注意：按钮本身不包含 Slogan 文本，只是一个引导操作
+        -->
+        <a
+          href="#about-me"
+          class="hero__scroll hero__scroll--floating"
+          aria-label="滚动到 About Me 区域"
+        >
+          <span>Scroll</span>
+          <span class="hero__scroll-arrow">↓</span>
+        </a>
+      </section>
+
+      <!-- 首页 About Me 精简信息模块 -->
+      <section id="about-me" class="section section--padded">
+        <div class="section__inner about-home">
+          <div class="about-home__left">
+            <h2 class="section__title">About Me</h2>
+            <p class="section__text">
+              你好这里是猫下（包长啸），一个会一丢丢设计的AI训练师，喜欢阅读、摇滚、咖啡、吉他、狼人杀。热爱琢磨热爱捣鼓，热衷于像仓鼠一样囤积资讯和工具。看到户型狭小的小房子会感觉到治愈
+            </p>
+            <div class="tags">
+              <span class="tag">97年/浙江温州人/现居杭州</span>
+              <span class="tag">绍兴文理元培学院/视觉传达系</span>
+              <span class="tag">AI训练师</span>
+            </div>
+            <a class="button button--ghost" href="about.html">More About Me →</a>
+          </div>
+
+          <!-- 首页 About Me 右侧音乐播放功能 -->
+          <aside class="about-home__right">
+            <div class="music-player">
+              <h3 class="music-player__title">随便来点BGM</h3>
+              <button
+                type="button"
+                class="button button--ghost music-player__button"
+              >
+                播放随机歌曲
+              </button>
+              <p class="music-player__track" id="music-current-track">当前：--</p>
+              <!--
+                TODO：后续你可以把音乐文件放在 /music 目录下，
+                再到 main.js 里修改播放列表的文件名和歌名
+              -->
+              <audio id="music-audio" preload="none"></audio>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 项目 / 产品模块 -->
+      <section class="section section--padded">
+        <div class="section__inner">
+          <!-- 项目封面容器：横向滚动，一行4个 -->
+          <div class="project-covers-scroll-container">
+            <div class="project-covers-scroll">
+              <!-- 小游戏项目 -->
+              <div class="project-cover-wrapper">
+                <div class="project-cover" id="project-game-preview" data-project="game">
+                  <img src="玩点小游戏吧.png" alt="小游戏" class="project-cover__image" />
+                </div>
+              </div>
+              <!-- AI+答案之书项目 -->
+              <div class="project-cover-wrapper">
+                <div class="project-cover" id="project-answerbook-preview" data-project="answerbook">
+                  <img src="AI答案之书.png" alt="AI+答案之书" class="project-cover__image" />
+                </div>
+              </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 随记预览模块 -->
+      <section class="section section--padded">
+        <div class="section__inner">
+          <div class="section__header">
+            <h2 class="section__title">随记</h2>
+            <!-- 随记分类 -->
+            <div class="note-categories" id="notes-categories">
+              <span class="tag tag--clickable" data-category="我的大脑DLC">我的大脑DLC</span>
+              <span class="tag tag--clickable" data-category="一些记录">一些记录</span>
+              <span class="tag tag--clickable" data-category="生活记录">生活记录</span>
+            </div>
+          </div>
+          <p class="section__text section__text--muted">
+            一些当下的想法、日常的碎片、看到的灵感，先简单记录下来。
+          </p>
+          <div class="list list--notes-preview" id="notes-preview-list">
+            <article class="note-preview" data-note-category="一些记录">
+              <a href="https://ai.feishu.cn/docx/JHWedL9LJoZ9GoxcK4AcOyQDnwb?from=from_copylink" target="_blank" rel="noopener noreferrer" class="note-preview__link">
+                <div class="note-preview__meta">
+                  <span class="note-preview__date">2025-12-17</span>
+                  <span class="note-preview__tag">一些记录</span>
+                </div>
+                <h3 class="note-preview__title">AI模型体验和总结</h3>
+                <p class="note-preview__excerpt">
+                  整理和测试了一些AI产品，梳理和总结各自的特点
+                </p>
+              </a>
+            </article>
+
+            <article class="note-preview note-preview--placeholder" data-note-category="我的大脑DLC">
+              <div class="note-preview__meta">
+                <span class="note-preview__date">2025-01-01</span>
+                <span class="note-preview__tag">我的大脑DLC</span>
+              </div>
+              <h3 class="note-preview__title">随记标题示例</h3>
+              <p class="note-preview__excerpt">
+                用两三句话概括这一条随记的大概内容，作为首页预览…
+              </p>
+            </article>
+
+            <article class="note-preview" data-note-category="生活记录">
+              <a href="https://www.notion.so/mx-krokoto/Mixing-recipe-911efb0188a04424bea1f71fc4bd2da3?source=copy_link" target="_blank" rel="noopener noreferrer" class="note-preview__link">
+                <div class="note-preview__meta">
+                  <span class="note-preview__date">2025-12-20</span>
+                  <span class="note-preview__tag">生活记录</span>
+                </div>
+                <h3 class="note-preview__title">Mixing recipe</h3>
+                <p class="note-preview__excerpt">
+                  一些尝试过的调酒配方
+                </p>
+              </a>
+            </article>
+          </div>
+          <a class="button" href="notes.html">查看全部随记 →</a>
+        </div>
+      </section>
+
+      <!-- LIFE 模块：照片集 -->
+      <section class="section section--padded section--border-top">
+        <div class="section__inner">
+          <div class="section__header">
+            <h2 class="section__title">LIFE</h2>
+            <div class="note-categories" id="life-categories">
+              <span class="tag tag--clickable" data-category="ALIVE">ALIVE</span>
+              <span class="tag tag--clickable" data-category="WATCH">WATCH</span>
+              <span class="tag tag--clickable" data-category="🐱">🐱</span>
+            </div>
+          </div>
+          <p class="section__text section__text--muted" id="life-subtitle">
+            一些照片，没有什么特殊含义
+          </p>
+          <div class="life-photos-container" id="life-photos-container">
+            <div class="life-photos-scroll" id="life-photos">
+            <!-- ALIVE 分类照片 -->
+            <article class="life-photo-item" data-life-category="ALIVE" data-photo-src="LIFE/ALIVE/08f8a37f5e8e68302adbe55b0c463ffc.jpg">
+              <img src="LIFE/ALIVE/08f8a37f5e8e68302adbe55b0c463ffc.jpg" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="ALIVE" data-photo-src="LIFE/ALIVE/IMG_1688.JPG">
+              <img src="LIFE/ALIVE/IMG_1688.JPG" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="ALIVE" data-photo-src="LIFE/ALIVE/IMG_3466.JPG">
+              <img src="LIFE/ALIVE/IMG_3466.JPG" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="ALIVE" data-photo-src="LIFE/ALIVE/IMG_4536.JPG">
+              <img src="LIFE/ALIVE/IMG_4536.JPG" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="ALIVE" data-photo-src="LIFE/ALIVE/IMG_4553.JPG">
+              <img src="LIFE/ALIVE/IMG_4553.JPG" alt="" class="life-photo" />
+            </article>
+            <!-- WATCH 分类照片 -->
+            <article class="life-photo-item" data-life-category="WATCH" data-photo-src="LIFE/WATCH/IMG_0041.JPG">
+              <img src="LIFE/WATCH/IMG_0041.JPG" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="WATCH" data-photo-src="LIFE/WATCH/IMG_0042.JPG">
+              <img src="LIFE/WATCH/IMG_0042.JPG" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="WATCH" data-photo-src="LIFE/WATCH/IMG_0044.JPG">
+              <img src="LIFE/WATCH/IMG_0044.JPG" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="WATCH" data-photo-src="LIFE/WATCH/IMG_0045.JPG">
+              <img src="LIFE/WATCH/IMG_0045.JPG" alt="" class="life-photo" />
+            </article>
+            <!-- 🐱 分类照片 -->
+            <article class="life-photo-item" data-life-category="🐱" data-photo-src="LIFE/🐱/IMG_1474.jpeg">
+              <img src="LIFE/🐱/IMG_1474.jpeg" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="🐱" data-photo-src="LIFE/🐱/IMG_1659.JPG">
+              <img src="LIFE/🐱/IMG_1659.JPG" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="🐱" data-photo-src="LIFE/🐱/IMG_2251.JPG">
+              <img src="LIFE/🐱/IMG_2251.JPG" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="🐱" data-photo-src="LIFE/🐱/IMG_2591.JPG">
+              <img src="LIFE/🐱/IMG_2591.JPG" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="🐱" data-photo-src="LIFE/🐱/IMG_2693.JPG">
+              <img src="LIFE/🐱/IMG_2693.JPG" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="🐱" data-photo-src="LIFE/🐱/IMG_3072.JPG">
+              <img src="LIFE/🐱/IMG_3072.JPG" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="🐱" data-photo-src="LIFE/🐱/IMG_3096.JPG">
+              <img src="LIFE/🐱/IMG_3096.JPG" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="🐱" data-photo-src="LIFE/🐱/IMG_3398.jpeg">
+              <img src="LIFE/🐱/IMG_3398.jpeg" alt="" class="life-photo" />
+            </article>
+            <article class="life-photo-item" data-life-category="🐱" data-photo-src="LIFE/🐱/IMG_3860.JPG">
+              <img src="LIFE/🐱/IMG_3860.JPG" alt="" class="life-photo" />
+            </article>
+            </div>
+          </div>
+          
+          <!-- 图片查看器弹窗 -->
+          <div class="image-viewer" id="image-viewer" aria-hidden="true">
+            <div class="image-viewer__backdrop"></div>
+            <div class="image-viewer__content">
+              <button type="button" class="image-viewer__close" aria-label="关闭">×</button>
+              <img src="" alt="" class="image-viewer__image" id="image-viewer-img" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 社交平台模块 -->
+      <section class="section section--padded">
+        <div class="section__inner">
+          <h2 class="section__title">社交平台</h2>
+          <div class="social-card-grid">
+            <!-- 小红书 -->
+            <a
+              class="social-card"
+              href="https://www.xiaohongshu.com/user/profile/5ff31d560000000001004a7f"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="小红书logo.png" alt="小红书" />
+            </a>
+            <!-- 抖音 -->
+            <a
+              class="social-card"
+              href="https://www.douyin.com/user/MS4wLjABAAAAW0Cbjx3Tqg-UV1Z6sO-vJKyzQV8BOoMgMKWnDvaDVrs"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="抖音logo.png" alt="抖音" />
+            </a>
+            <!-- 微信：点击展示二维码 -->
+            <button
+              type="button"
+              class="social-card social-card--button"
+              data-qr-trigger="wechat"
+            >
+              <img src="微信logo.png" alt="微信" />
+            </button>
+          </div>
+
+          <!-- 微信二维码弹层 -->
+          <div
+            class="qr-overlay"
+            id="wechat-qr-overlay"
+            aria-hidden="true"
+            aria-label="微信二维码"
+          >
+            <div class="qr-overlay__backdrop"></div>
+            <div class="qr-overlay__content">
+              <button type="button" class="qr-overlay__close" aria-label="关闭">
+                ×
+              </button>
+              <!-- TODO：把 二维码.png 换成你实际使用的二维码图片路径 -->
+              <img src="二维码.png" alt="微信二维码" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 私信 / 反馈模块 -->
+      <section class="section section--padded section--border-top">
+        <div class="section__inner">
+          <h2 class="section__title">私信 / 反馈</h2>
+          <p class="section__text">
+            <!-- TODO：写一小段邀请别人联系你的文案 -->
+            如果你有想和我聊的事情，或者对这个网站有任何建议，欢迎联系我。
+          </p>
+          <p class="section__text">
+            邮箱：<a href="mailto:krokoto@qq.com">krokoto@qq.com</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__copy">© 2025 MaoXia</p>
+      </div>
+    </footer>
+
+    <!-- 项目提示弹窗 -->
+    <div class="project-tip-overlay" id="project-tip-overlay" aria-hidden="true">
+      <div class="project-tip-overlay__backdrop"></div>
+      <div class="project-tip-overlay__content">
+        <button type="button" class="project-tip-overlay__close" aria-label="关闭">×</button>
+        <p class="project-tip-overlay__text" id="project-tip-text">项目正在制作路上</p>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
+
+

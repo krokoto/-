@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>随记 | Personal Site</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 顶部导航（与首页一致） -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="index.html" class="site-header__logo" aria-label="返回首页">
+          <img src="IMG_0128 1.png" alt="个人 Logo" />
+        </a>
+        <nav class="site-header__nav" aria-label="主导航">
+          <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="notes.html" aria-current="page">随记</a></li>
+            <li><a href="works.html">项目/产品</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section section--padded">
+        <div class="section__inner">
+          <div class="section__header">
+            <h1 class="section__title">随记</h1>
+            <!-- 随记分类 -->
+            <div class="note-categories" id="notes-categories">
+              <span class="tag tag--clickable" data-category="我的大脑DLC">我的大脑DLC</span>
+              <span class="tag tag--clickable" data-category="一些记录">一些记录</span>
+              <span class="tag tag--clickable" data-category="生活记录">生活记录</span>
+            </div>
+          </div>
+          <p class="section__text section__text--muted">
+            <!-- TODO：写一句说明你希望在这里记录什么 -->
+            这里记录一些不一定很完整，但当下想留下来的念头、片段和小故事。
+          </p>
+
+          <div class="notes-list" id="notes-list">
+            <article class="note-item" data-note-category="一些记录">
+              <a href="https://ai.feishu.cn/docx/JHWedL9LJoZ9GoxcK4AcOyQDnwb?from=from_copylink" target="_blank" rel="noopener noreferrer" class="note-item__link">
+                <header class="note-item__header">
+                  <span class="note-item__date">2025-12-17</span>
+                  <h2 class="note-item__title">AI模型体验和总结</h2>
+                </header>
+                <div class="note-item__body">
+                  <p>
+                    整理和测试了一些AI产品，梳理和总结各自的特点
+                  </p>
+                </div>
+              </a>
+            </article>
+
+            <article class="note-item" data-note-category="我的大脑DLC">
+              <header class="note-item__header">
+                <span class="note-item__date">2025-01-01</span>
+                <h2 class="note-item__title">随记标题示例</h2>
+              </header>
+              <div class="note-item__body">
+                <p>
+                  这里写正文内容。可以是某一天的感受、一段对话、一点想法，或者只是几句记录当下的心情。
+                </p>
+              </div>
+            </article>
+
+            <article class="note-item" data-note-category="我的大脑DLC">
+              <header class="note-item__header">
+                <span class="note-item__date">2025-01-02</span>
+                <h2 class="note-item__title">没有标题的随记也可以</h2>
+              </header>
+              <div class="note-item__body">
+                <p>
+                  如果暂时想不到标题，可以只写日期 + 正文，标题简单填一个「随记」或「某天的想法」也没问题。
+                </p>
+              </div>
+            </article>
+
+            <article class="note-item" data-note-category="生活记录">
+              <a href="https://www.notion.so/mx-krokoto/Mixing-recipe-911efb0188a04424bea1f71fc4bd2da3?source=copy_link" target="_blank" rel="noopener noreferrer" class="note-item__link">
+                <header class="note-item__header">
+                  <span class="note-item__date">2025-12-20</span>
+                  <h2 class="note-item__title">Mixing recipe</h2>
+                </header>
+                <div class="note-item__body">
+                  <p>
+                    一些尝试过的调酒配方
+                  </p>
+                </div>
+              </a>
+            </article>
+
+            <article class="note-item note-item--placeholder">
+              <header class="note-item__header">
+                <span class="note-item__date">……</span>
+                <h2 class="note-item__title">更多内容等你慢慢填充</h2>
+              </header>
+              <div class="note-item__body">
+                <p>
+                  当你有新的想法时，就在这里复制一条 note-item，换上新的日期和内容，让这个页面一点点变得更「像你」。
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__copy">© 2025 MaoXia</p>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
+
+
